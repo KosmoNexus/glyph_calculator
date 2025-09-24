@@ -10,8 +10,8 @@ Installation and Usage
 
 Clone the repository:
 
-git clone https://github.com/yourusername/glyph-calculator.git
-cd glyph-calculator
+git clone https://github.com/KosmoNexus/glyph_calculator.git
+cd glyph_calculator
 
 
 Run the calculator with Python 3.10 or later:
