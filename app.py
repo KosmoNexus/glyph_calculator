@@ -49,11 +49,11 @@ if page == "Glyph Table":
         glyph_class_options = {
             "All": None,
             "Integers (a=0)": 0,
-            "Pi class (a=1)": 1, 
-            "Phi class (a=2)": 2,
-            "Zeta class (a=3)": 3,
-            "e class (a=4)": 4,
-            "Logarithms (a=5)": 5,
+            "Transcendentals (a=1)": 1,
+            "Algebraic roots (a=2)": 2,
+            "Logarithms (a=3)": 3,
+            "Trigonometric (a=4)": 4,
+            "Special functions (a=5)": 5,
             "Boundary (a=6)": 6
         }
         selected_class = st.selectbox("Filter by Glyph Class:", options=list(glyph_class_options.keys()))
@@ -136,7 +136,7 @@ elif page == "Interactive Calculator":
                 try:
                     numerical_value = float(glyph['sympy_expr'].n(12))
                     st.write(f"**Numerical Value:** {numerical_value:.10f}")
-                except:
+                except Exception:
                     st.write(f"**Numerical Value:** {glyph['sympy_expr']}")
                 
                 # Post OBMT Calculated value
@@ -610,7 +610,7 @@ elif page == "Mathematical Analysis":
             sigma_num = 1 if sigma == '+' else -1
             try:
                 value = float(glyph_info['sympy_expr'].n(6))
-            except:
+            except Exception:
                 value = 0  # For complex or undefined values
             
             glyph_data.append({
@@ -681,7 +681,7 @@ elif page == "Mathematical Analysis":
                         try:
                             val1 = float(glyph1['sympy_expr'].n(15))
                             st.metric("Numerical Value", f"{val1:.10f}")
-                        except:
+                        except Exception:
                             st.write(f"**Value:** {glyph1['sympy_expr']}")
                     
                     with col2:
@@ -693,7 +693,7 @@ elif page == "Mathematical Analysis":
                         try:
                             val2 = float(glyph2['sympy_expr'].n(15))
                             st.metric("Numerical Value", f"{val2:.10f}")
-                        except:
+                        except Exception:
                             st.write(f"**Value:** {glyph2['sympy_expr']}")
                     
                     with col3:
@@ -734,7 +734,7 @@ elif page == "Mathematical Analysis":
                     if glyph:
                         try:
                             value = float(glyph['sympy_expr'].n(10))
-                        except:
+                        except Exception:
                             value = 0
                         
                         selected_data.append({
@@ -972,7 +972,7 @@ elif page == "Batch Operations":
                 for (a, r, sigma), glyph_info in calculator.get_all_glyphs().items():
                     try:
                         value = float(glyph_info['sympy_expr'].n(8))
-                    except:
+                    except Exception:
                         value = 0
                     
                     all_glyphs.append({

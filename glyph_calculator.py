@@ -141,7 +141,7 @@ class GlyphCalculator:
     
     def compute_obmt_projection(self, a: int, r: int, sigma: str, n_terms: int = 10000) -> Tuple[List[str], Union[float, str]]:
         """
-        Compute the Octal Binomial-Modular Transform (OBMT) projection from 8D to 4D.
+        Compute the Octal Binomial–Modular Transform (OBMT) projection from 8D to 4D.
         
         This implements the complete GPT specification with proper σ semantics:
         - a=0 (integers) and a=6 (boundary): σ controls sign (±)
