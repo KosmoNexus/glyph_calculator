@@ -13,10 +13,12 @@ Clone the repository:
 git clone https://github.com/KosmoNexus/glyph_calculator.git
 cd glyph_calculator
 
+Install [uv](https://docs.astral.sh/uv/) (if you don’t have it), then sync the project and install dependencies:
 
-Run the calculator with Python 3.10 or later:
+uv sync
 
-python glyph_calculator.py
+Run the calculator (Python 3.11 or later). The app is a Streamlit UI and will open in your browser:
 
+uv run streamlit run app.py
 
-The application will open an interactive interface where you can select glyphs, view raw 8D states, inspect their 4D projections, and display the mathematics behind each calculation.
+You can then select glyphs, view raw 8D states, inspect their 4D projections, and display the mathematics behind each calculation.
